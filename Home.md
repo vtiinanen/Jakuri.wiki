@@ -1,6 +1,5 @@
 # Distributed Systems (521290S) 
-## Course Project Report
-
+# Course Project Report
 
 ## Jakuri
 
