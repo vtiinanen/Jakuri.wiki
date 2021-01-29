@@ -1,20 +1,20 @@
-# Distributed Systems (521290S) 
-# Course Project Report
+# Distributed Systems (521290S) - Course Project Report
 
 ## Jakuri
-
 
 |Group Member|Student ID|Email|
 |--|--|--|
 |Jarkko Kotaniemi|2676270|jarkko.kotaniemi@gmail.com|
 |Vili Tiinanen|2612506|vili.tiinanen@live.fi|
 
+## Course project overview 
+This project is a distributed function solving program. A broker distributes functions to workers that solve the function and return the output. Distribution of the functions relates to code migration topic. We might have to virtualize our function running environments. The broker works as a coordinator to the workers. 
 
 ## 1. Architecture
 Design: Describe the software architecture of your application and the distributed system that implements it. For all components describe its role (client, server, peer, broker, monitor, etc ), logical connections and (shared) data. 
 
 ## 2. Implementation
-Describe how you implemented the functionality for each system component (e.g. databse server), including software and possible hardware. 
+Describe how you implemented the functionality for each system component (e.g. database server), including software and possible hardware. 
 
 ## 3. Communication
 Design: Describe how the components communicate including the used interaction pattern (e.g. publish/subscribe).
