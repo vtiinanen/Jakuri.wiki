@@ -10,6 +10,10 @@
 ## Course project overview 
 This project is a distributed function solving program. A broker distributes functions to workers that solve the function and return the output. Distribution of the functions relates to code migration topic. We might have to virtualize our function running environments. The broker works as a coordinator to the workers. The system uses publish-subscribe architecture with event based coordination. We plan to use python for this. Some open-source Function-as-a-Service solutions might be usable to the problem.
 
+We will measure our code migration solution against static code implementation. Results per second is the measured performance indicator. We'll measure this performance in different scales (1..10..100..1000..10000 instances). Well measure each case 10 times and use the average. Atleast two different functions are tested and we plan to use 1. computationally heavy one and 2. memory heavy one.
+
+To reduce our scope we plan to implement static code part first. If we have enough time we will do the code migration part.
+
 ## 1. Architecture
 Design: Describe the software architecture of your application and the distributed system that implements it. For all components describe its role (client, server, peer, broker, monitor, etc ), logical connections and (shared) data. 
 
