@@ -15,6 +15,8 @@ We will measure our code migration solution against static code implementation. 
 To reduce our scope we plan to implement static code part first. If we have enough time we will do the code migration part.
 
 ## 1. Architecture
+![architecture](https://github.com/vtiinanen/Jakuri/blob/main/pictures/architecture.PNG)
+
 The clients subscribe to the event bus, where the broker server publishes a desired output and a function (the function is contained in the clients) e.g., a hash that it wants decrypted. The clients then indicate their readiness to complete the task and the broker gives them a set of inputs to compute. The clients then compute the function with the set of inputs and return whether they were successful or not. If successful they also return the correct input.
 
 Middleware is used to send and receive instructions from the event bus.
