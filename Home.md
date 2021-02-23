@@ -15,34 +15,48 @@ We will measure our code migration solution against static code implementation. 
 To reduce our scope we plan to implement static code part first. If we have enough time we will do the code migration part.
 
 ## 1. Architecture
-Design: Describe the software architecture of your application and the distributed system that implements it. For all components describe its role (client, server, peer, broker, monitor, etc ), logical connections and (shared) data. 
+The clients subscribe to the event bus, where the broker server publishes a desired output and a function (the function is contained in the clients) e.g., a hash that it wants decrypted. The clients then indicate their readiness to complete the task and the broker gives them a set of inputs to compute. The clients then compute the function with the set of inputs and return whether they were successful or not. If successful they also return the correct input.
+
+Middleware is used to send and receive instructions from the event bus.
+
+The current design demonstrates process migration, but it can be expanded to also demonstrate code migration. Processes are distributed to the clients so that as the number of clients increases, so does the performance of the system.
+
+We have a strong feeling that we can pull the implementation off by using off the shelf programs and libraries like MQTT. The evaluation is conducted by invoking a function call from the server and clock all the runs. The dynamic code migration seems to slip out of our scope day by day. But at the end of the day we treat it as a bonus task.
 
 ## 2. Implementation
-Describe how you implemented the functionality for each system component (e.g. database server), including software and possible hardware. 
+We spin the MQTT broker with docker.
+
+A Dispatcher server is a python program which coordinates the dispatching.
+
+A worker runs a python program. The inner “function” of the worker can be requested with a common interface. Worker waits for a specific event to occur and only through these events the working is started.
+
+On top of a publish/subscribe communication we create a middleware layer which handles the function invoking and worker assignment handling.
+
+We can expand our worker capacity with external machines if the system firewalls allow it. This will of course introduce latency to our communication.
+
 
 ## 3. Communication
-Design: Describe how the components communicate including the used interaction pattern (e.g. publish/subscribe).
-Add detailed description of the application-level protocol you developed, atop the communication protocol (stack) that you utilized (e.g. HTTP atop TCP/IP).
+Communication is done using TCP/IP.
 
 ## 4. Naming
-Design: Describe briefly how the components in your distributed system identify / discover (shared) resources. (e.g. P2P peers know their neighbors)
-A brief description of the naming / addressing scheme of your application & distributed system.
+BusID/MachineID/WorkerID/FunctionID. Not the main point but relevant! 
+
+Clients that indicate readiness to receive function calls are named by the broker server with an ID.
 
 ## 5. Coordination
-Design: Brief description if your project implements a synchronization / coordination / election / etc scheme or uses a such protocol. (e.g. dispatcher / broker / etc)
-Detailed description how your solution works.
+Dispatcher server must coordinate the whole procedure of invoking workers to start working. We do this by using event matching, or more precisely, notification filtering. We do this in a centralized manner and that will allow us to use the publish-subscribe system more efficiently. 
 
 ## 6. Consistency and replication
-Design: Brief description if your project implements caching, replication, consistency, etc,  scheme or uses a such protocol. 
-Detailed description how your solution works.
+Replica management, Permanent replicas, mirroring
+In a push-based approach, also referred to as server-based protocols, updates are propagated to other replicas without those replicas even asking for the updates.
 
 ## 7. Fault tolerance
-Design: Brief description if your project implements a solution for fault tolerance.
-Detailed description how your solution works.
+Not gonna implement really. Some tolerance mechanisms are possible to implement since we are running multiple workers.
+Faults will become more common when the number of workers increases.
 
 ## 8. Security
-Design: Brief description if your project implements a security policy and/or mechanism, such as authentication and/or authorization. 
-Detailed description how your solution works.
+Security is implemented by the fact that the communication between server and client(s) is limited to a certain set of commands. Escaping those limitations and to escalate access is highly unlikely. 
+Simplicity should be favored according to the book. Complexity will introduce insecurities (Unix philosophy enforces simplicity too).
 
 ## Evaluation
 A table with numeric data speaks thousand words. Include a (very) brief analysis of the evaluation results.. what can be seen, is something missing, etc.
