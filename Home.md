@@ -99,22 +99,3 @@ As a conclusion, a distributed function runner can boost performance by introduc
 |Jarkko Kotaniemi|Implementation|20|20|
 |Vili Tiinanen|Implementation|20|25|
 |Vili Tiinanen|Finalization|3|2|
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-References
-In case you utilized existing work or software in your project, please list the sources here.
